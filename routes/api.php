@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BrandingController;
 use App\Http\Controllers\Api\BroadcastController;
 use App\Http\Controllers\Api\DeviceController;
 use App\Http\Controllers\Api\GatewayWebhookController;
@@ -19,6 +20,9 @@ use Illuminate\Support\Facades\Route;
 */
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+
+// Public site branding (name, logo, favicon) for the SPA shell + auth pages.
+Route::get('/branding', [BrandingController::class, 'show']);
 
 /*
 |--------------------------------------------------------------------------
@@ -58,6 +62,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::get('/settings', [AdminSettingController::class, 'index']);
         Route::put('/settings', [AdminSettingController::class, 'update']);
+        Route::post('/settings/logo', [AdminSettingController::class, 'uploadLogo']);
+        Route::delete('/settings/logo', [AdminSettingController::class, 'deleteLogo']);
+        Route::post('/settings/favicon', [AdminSettingController::class, 'uploadFavicon']);
+        Route::delete('/settings/favicon', [AdminSettingController::class, 'deleteFavicon']);
     });
 
     // ---- Active accounts only ---------------------------------------------

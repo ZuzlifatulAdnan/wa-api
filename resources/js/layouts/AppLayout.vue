@@ -6,10 +6,11 @@
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
         >
             <div class="flex h-16 items-center gap-2 border-b border-slate-800 px-6">
-                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500 text-white">
-                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.5 1 2.6 1.8 2.8 4.3 3.9c1.6.7 2.2.7 3 .6.5 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1Z"/></svg>
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-emerald-500 text-white">
+                    <img v-if="branding.logo" :src="branding.logo" alt="logo" class="h-full w-full object-contain" />
+                    <svg v-else class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.5 1 2.6 1.8 2.8 4.3 3.9c1.6.7 2.2.7 3 .6.5 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1Z"/></svg>
                 </div>
-                <span class="text-lg font-semibold text-white">WA-API</span>
+                <span class="truncate text-lg font-semibold text-white">{{ branding.name }}</span>
             </div>
 
             <nav class="space-y-1 px-3 py-4">
@@ -61,8 +62,10 @@
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
+import { useBrandingStore } from '../stores/branding';
 
 const auth = useAuthStore();
+const branding = useBrandingStore();
 const route = useRoute();
 const router = useRouter();
 const sidebarOpen = ref(false);
@@ -90,7 +93,7 @@ const titles = {
     settings: 'Pengaturan',
     docs: 'Dokumentasi API',
 };
-const title = computed(() => titles[route.name] ?? 'WA-API');
+const title = computed(() => titles[route.name] ?? branding.name);
 
 const isActive = (name) => route.name === name || (name === 'dashboard' && route.name === 'device');
 
